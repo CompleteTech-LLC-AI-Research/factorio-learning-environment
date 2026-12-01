@@ -13,35 +13,26 @@ from fle.commons.models.game_state import GameState
 from fle.env.entities import Inventory
 
 
-class TestGameStateToRaw:
-    def test_preserves_pydantic_extra_inventories(self):
-        gs = GameState(
-            entities="abc",
-            inventories=[Inventory(**{"iron-plate": 10, "coal": 5})],
-            research=None,
-        )
-        raw = json.loads(gs.to_raw())
-        assert raw["inventories"] == [{"iron-plate": 10, "coal": 5}]
+def test_mixed_inventories_survive_a_snapshot_roundtrip():
+    state = GameState(
+        entities="abc",
+        inventories=[
+            Inventory(**{"iron-plate": 10, "coal": 5}),
+            {"stone": 3},
+            Inventory(**{"copper-cable": 7, "coal": 1}),
+        ],
+        research=None,
+    )
+    expected = [
+        {"iron-plate": 10, "coal": 5},
+        {"stone": 3},
+        {"copper-cable": 7, "coal": 1},
+    ]
 
-    def test_accepts_plain_dict_inventories(self):
-        gs = GameState(entities="abc", inventories=[{"stone": 3}], research=None)
-        raw = json.loads(gs.to_raw())
-        assert raw["inventories"] == [{"stone": 3}]
+    raw = state.to_raw()
 
-    def test_multiagent_roundtrip_through_parse_raw(self):
-        gs = GameState(
-            entities="abc",
-            inventories=[
-                Inventory(**{"iron-plate": 10}),
-                Inventory(**{"copper-cable": 7, "coal": 1}),
-            ],
-            research=None,
-        )
-        restored = GameState.parse_raw(gs.to_raw())
-        assert restored.inventories == [
-            {"iron-plate": 10},
-            {"copper-cable": 7, "coal": 1},
-        ]
+    assert json.loads(raw)["inventories"] == expected
+    assert GameState.parse_raw(raw).inventories == expected
 
 
 class TestResetClientInventorySerialization:
