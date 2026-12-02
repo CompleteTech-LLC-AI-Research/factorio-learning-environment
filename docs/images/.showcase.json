@@ -1,0 +1,59 @@
+{
+ "outputs": {
+  "banner.png": {
+   "bytes": 56322,
+   "chips": [
+    {
+     "box": [
+      520,
+      237.2,
+      189.2,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Docker Compose"
+    },
+    {
+     "box": [
+      721.2,
+      237.2,
+      162.2,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Compose files"
+    },
+    {
+     "box": [
+      895.4,
+      237.2,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    }
+   ],
+   "fingerprint": "94eec7cc5797b8090125661c5115b130d5b5fb66ffb18022cf94eb44f5186c8e",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1386484124,
+   "scale": 1,
+   "sha256": "90cab0c51bde12a3758d20e3752a8674bb84f91e32f24098fecab9111be364dd",
+   "staged_description": {
+    "live_description_sha256": "80e9bbd2d7b68b7cca6118b74865ff9d1f5c0861f861456aa9b68d6d59bfebac",
+    "sha256": "12b9a9658fd850f3ca2adc6cecbea81e68aa6018f8a8aa969e2b90f9e37ec234",
+    "text": "Fork of JackHopkins/factorio-learning-environment with local changes."
+   }
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
